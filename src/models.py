@@ -9,6 +9,12 @@ class ToolCall(BaseModel):
     args: dict | None
 
 
+class ToolResult(BaseModel):
+    call_id: str
+    content: Any
+    is_error: bool = False
+
+
 class ModelResponse(BaseModel):
     text: str
     stop_reason: str
@@ -20,3 +26,4 @@ class ModelResponse(BaseModel):
     model: str
     assistant_message: list[Any]
     cost_usd: float | None = None
+    parsed: Any = None  # the validated output_schema instance, if one was asked for

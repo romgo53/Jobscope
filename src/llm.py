@@ -5,7 +5,7 @@ from datetime import UTC, datetime
 from src.config import Config
 from src.constants import cost_table
 from src.errors import ModelFormatError, UnsupportedProviderException
-from src.models import ModelResponse
+from src.models import ModelResponse, ToolResult
 from src.providers import AnthropicHandler, ProviderHandler
 
 
@@ -34,7 +34,7 @@ class CallModel:
     def _compute_cost_usd(
         self, pricing: tuple[float, float], input_tok: int, output_tok: int
     ) -> float:
-        return (input_tok * pricing[0] + output_tok * pricing[1]) / 1000000
+        return round((input_tok * pricing[0] + output_tok * pricing[1]) / 1000000, 3)
 
     def _log_call(
         self,
@@ -43,21 +43,25 @@ class CallModel:
         response: ModelResponse | None = None,
         error: Exception | None = None,
     ) -> None:
-        """Append one JSON line per call. Leaves out text and assistant_message."""
+        """Append one JSON line per call. Leaves out everything the model wrote."""
         record = {
             "timestamp": datetime.now(UTC).isoformat(),
             "requested_model": model,
             "tag": tag,
         }
         if response is not None:
-            record.update(
-                response.model_dump(mode="json", exclude={"text", "assistant_message"})
-            )
+            exclude = {"text", "assistant_message", "parsed"}
+            record.update(response.model_dump(mode="json", exclude=exclude))
         if error is not None:
             record["error"] = f"{type(error).__name__}: {error}"
         self.config.log_path.parent.mkdir(parents=True, exist_ok=True)
         with self.config.log_path.open("a", encoding="utf-8") as f:
             f.write(json.dumps(record) + "\n")
+
+    def tool_result_messages(
+        self, response: ModelResponse, results: list[ToolResult]
+    ) -> list[dict]:
+        return self.providers[response.provider].tool_result_messages(response, results)
 
     def call_model(
         self,
@@ -85,7 +89,7 @@ class CallModel:
             )
 
         except Exception as err:
-            self._log_call(model=model_name, tag=tag, error=err)
+            self._log_call(model=model, tag=tag, error=err)
             raise
 
         response.latency_ms = (time.perf_counter() - start_time) * 1000

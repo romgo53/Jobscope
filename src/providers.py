@@ -3,7 +3,7 @@ from abc import ABC, abstractmethod
 from anthropic import Anthropic
 
 from src.errors import IncompleteResponseError
-from src.models import ModelResponse, ToolCall
+from src.models import ModelResponse, ToolCall, ToolResult
 
 
 class ProviderHandler(ABC):
@@ -20,10 +20,33 @@ class ProviderHandler(ABC):
         tag=None,
     ) -> ModelResponse: ...
 
+    @abstractmethod
+    def tool_result_messages(
+        self, response: ModelResponse, results: list[ToolResult]
+    ) -> list[dict]:
+        """The model's turn and our results, in this provider's message format."""
+
 
 class AnthropicHandler(ProviderHandler):
     def __init__(self):
         self.client = Anthropic()
+
+    def tool_result_messages(
+        self, response: ModelResponse, results: list[ToolResult]
+    ) -> list[dict]:
+        blocks = [
+            {
+                "type": "tool_result",
+                "tool_use_id": result.call_id,
+                "content": result.content,
+                "is_error": result.is_error,
+            }
+            for result in results
+        ]
+        return [
+            {"role": "assistant", "content": response.assistant_message},
+            {"role": "user", "content": blocks},
+        ]
 
     def call_model(
         self,
@@ -41,7 +64,14 @@ class AnthropicHandler(ProviderHandler):
             params["system"] = system
         if stop_seq:
             params["stop_sequences"] = stop_seq
-        message = self.client.messages.create(**params)
+        if tools:
+            params["tools"] = tools
+        parsed = None
+        if output_schema:
+            message = self.client.messages.parse(output_format=output_schema, **params)
+            parsed = message.parsed_output
+        else:
+            message = self.client.messages.create(**params)
         if message.stop_reason not in ("end_turn", "stop_sequence", "tool_use"):
             raise IncompleteResponseError(message.stop_reason)
         text = "".join(block.text for block in message.content if block.type == "text")
@@ -59,4 +89,5 @@ class AnthropicHandler(ProviderHandler):
             provider="anthropic",
             model=model,
             assistant_message=message.content,
+            parsed=parsed,
         )

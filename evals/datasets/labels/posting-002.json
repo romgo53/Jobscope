@@ -1,0 +1,43 @@
+{
+  "id": "posting-002",
+  "split": "dev",
+  "source_url": "https://www.linkedin.com/jobs/view/4499597793/",
+  "labels": {
+    "title": "Senior Software Engineer (Backend) - Cybersecurity",
+    "company": null,
+    "seniority": "senior",
+    "work_mode": "onsite",
+    "location_restriction": null,
+    "required_skills": [
+      "Distributed Systems",
+      "Event-Driven Architecture",
+      "Data Ingestion",
+      "Data Processing",
+      "Data Analytics",
+      "System Design",
+      "Debugging"
+    ],
+    "nice_to_have_skills": [
+      "Go",
+      "Python",
+      "Rust",
+      "C",
+      "C++",
+      "Endpoint Agents",
+      "Low-Level Systems Programming",
+      "PostgreSQL",
+      "Kubernetes",
+      "Terraform",
+      "GCP",
+      "EDR",
+      "XDR",
+      "DLP",
+      "LLMs"
+    ],
+    "education": null,
+    "min_years": 5,
+    "salary": null,
+    "salary_notes": null,
+    "red_flags": []
+  }
+}

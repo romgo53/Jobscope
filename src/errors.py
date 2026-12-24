@@ -17,5 +17,5 @@ class UnsupportedProviderException(LLMException):
 
 
 class IncompleteResponseError(LLMException):
-    def __init__(self, stop_reason: str):
+    def __init__(self, stop_reason: str | None):
         super().__init__(f"The model did not finish, stop_reason: {stop_reason}")
