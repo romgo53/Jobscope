@@ -5,7 +5,6 @@
   "labeled_by": "claude",
   "confirmed": false,
   "uncertain": [
-    "salary: header shows 25,221 ILS per month, assumed to be a board estimate",
     "Python: used in duties but listed as preferred",
     "refactoring: left out as generic"
   ],
@@ -31,7 +30,12 @@
     ],
     "education": "bachelors",
     "min_years": 2,
-    "salary": null,
+    "salary": {
+      "min": 25221,
+      "max": 25221,
+      "currency": "ILS",
+      "period": "month"
+    },
     "salary_notes": null,
     "red_flags": []
   }

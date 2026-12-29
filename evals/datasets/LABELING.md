@@ -41,8 +41,8 @@ Label from the posting text only. When a case isn't covered, decide, then add a 
 
 ## Salary
 - `salary` and `salary_notes` are `null` when the posting says nothing about pay.
-- A figure in the job board's header that the description never states is treated as the
-  board's estimate: `salary` is `null`.
+- A figure in the posting's header counts, even if the description never repeats it.
+- A single figure goes in both `min` and `max`.
 
 ## Red flags
 - Stock phrases such as "moving fast" or "passionate" are not flags on their own.

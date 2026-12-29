@@ -5,7 +5,6 @@
   "labeled_by": "claude",
   "confirmed": false,
   "uncertain": [
-    "salary: header shows 59,481 ILS per month, assumed to be a board estimate",
     "seniority: three levels offered, the extraction prompt may answer lead_plus",
     "work_mode: office full time with flexibility"
   ],
@@ -43,7 +42,12 @@
     ],
     "education": null,
     "min_years": 5,
-    "salary": null,
+    "salary": {
+      "min": 59481,
+      "max": 59481,
+      "currency": "ILS",
+      "period": "month"
+    },
     "salary_notes": null,
     "red_flags": []
   }
