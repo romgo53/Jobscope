@@ -23,6 +23,9 @@ SCORERS: dict[str, tuple[str, Scorer]] = {
     "nice_recall": ("nice_to_have_skills", SkillScorer("recall")),
 }
 
+# If one of these fails, the case fails whatever its average score is.
+MUST_PASS = frozenset({"seniority", "work_mode"})
+
 
 class Runner:
     def __init__(
@@ -30,10 +33,15 @@ class Runner:
         system: SystemFn,
         scorers: dict[str, tuple[str, Scorer]] = SCORERS,
         pass_threshold: float = 0.5,
+        must_pass: frozenset[str] = MUST_PASS,
     ):
+        # A misspelled name would otherwise never be checked.
+        if unknown := must_pass - scorers.keys():
+            raise ValueError(f"must_pass names with no scorer: {sorted(unknown)}")
         self.system = system
         self.scorers = scorers
         self.pass_threshold = pass_threshold
+        self.must_pass = must_pass
 
     def run_case(self, case: EvalCase) -> EvalResult:
         start = time.perf_counter()
@@ -72,7 +80,8 @@ class Runner:
 
         scores = {name: r.score for name, r in results.items()}
         avg_score = sum(scores.values()) / len(scores) if scores else 0.0
-        passed = avg_score >= self.pass_threshold and error is None
+        must_pass_ok = all(results[name].passed for name in self.must_pass)
+        passed = must_pass_ok and avg_score >= self.pass_threshold and error is None
 
         return EvalResult(
             case=case,
