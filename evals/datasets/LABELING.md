@@ -5,6 +5,10 @@ Label from the posting text only. When a case isn't covered, decide, then add a 
 ## Seniority
 - Use the level the posting states ("senior-level" -> `senior`).
 - Mentoring duties alone don't make it `lead_plus`.
+- With no level in the title or text, go by years: 0-2 `junior`, 2-5 `mid`, 5+ `senior`.
+  "Founding" is not a level.
+- A posting open to several levels gets the lowest one.
+- Requirements added by the job board for the poster count as part of the posting.
 
 ## Work mode
 - "Office most days" (some remote days implied) -> `hybrid`. `onsite` only if every day is in the office.
@@ -22,6 +26,11 @@ Label from the posting text only. When a case isn't covered, decide, then add a 
 - "Preferably X or Y" -> nice to have.
 - Debugging and system design are skills; problem-solving is not.
 - Role names ("backend engineering") are not skills.
+- Alternatives ("Go, Python or similar", "e.g., Go"): list each named one.
+- "Preferred", "advantage" and "strong advantages" also mean optional.
+- A skill marked optional is nice to have even if the duties mention it.
+- With no requirements section, the role's stack list counts as required. Company-wide
+  "areas of expertise" don't.
 
 ## Education and years
 - `education`: the lowest degree the posting asks for (`bachelors`, `masters`, `phd`).
@@ -32,6 +41,12 @@ Label from the posting text only. When a case isn't covered, decide, then add a 
 
 ## Salary
 - `salary` and `salary_notes` are `null` when the posting says nothing about pay.
+- A figure in the posting's header counts, even if the description never repeats it.
+- A single figure goes in both `min` and `max`.
 
 ## Red flags
 - Stock phrases such as "moving fast" or "passionate" are not flags on their own.
+
+## Title and company
+- If the header and the body give different titles, use the header.
+- `company` is `null` when the posting doesn't name it.

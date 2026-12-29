@@ -7,7 +7,7 @@ from evals.runners.base import Runner, SystemFn
 from src.extract.prompt import PROMPT_VERSION
 from src.llm import CallModel
 
-GOLDEN = Path(__file__).parent / "datasets" / "golden_v1.jsonl"
+GOLDEN = Path(__file__).parent / "datasets" / "golden_v2.jsonl"
 
 
 def make_system(llm: CallModel, model: str) -> SystemFn:
