@@ -1,0 +1,23 @@
+{
+  "id": "posting-001",
+  "split": "dev",
+  "source_url": "https://www.linkedin.com/jobs/view/4440861458/",
+  "labels": {
+    "title": "Senior Backend Engineer",
+    "company": "Lemonade",
+    "seniority": "senior",
+    "work_mode": "hybrid",
+    "location_restriction": null,
+    "required_skills": [
+      "TypeScript",
+      "NestJS",
+      "Microservices"
+    ],
+    "nice_to_have_skills": [],
+    "education": "bachelors",
+    "min_years": 6,
+    "salary": null,
+    "salary_notes": null,
+    "red_flags": []
+  }
+}
