@@ -1,0 +1,38 @@
+{
+  "id": "posting-005",
+  "split": "dev",
+  "source_url": null,
+  "labeled_by": "claude",
+  "confirmed": false,
+  "uncertain": [
+    "salary: header shows 25,221 ILS per month, assumed to be a board estimate",
+    "Python: used in duties but listed as preferred",
+    "refactoring: left out as generic"
+  ],
+  "labels": {
+    "title": "Software Developer",
+    "company": "Infinidat",
+    "seniority": "mid",
+    "work_mode": "hybrid",
+    "location_restriction": null,
+    "required_skills": [
+      "C++",
+      "Linux",
+      "Multithreading",
+      "Debugging"
+    ],
+    "nice_to_have_skills": [
+      "Python",
+      "Git",
+      "Storage",
+      "Clustered Systems",
+      "Performance Optimization",
+      "Enterprise Software Development"
+    ],
+    "education": "bachelors",
+    "min_years": 2,
+    "salary": null,
+    "salary_notes": null,
+    "red_flags": []
+  }
+}

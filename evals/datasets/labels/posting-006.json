@@ -1,0 +1,50 @@
+{
+  "id": "posting-006",
+  "split": "held_out",
+  "source_url": null,
+  "labeled_by": "claude",
+  "confirmed": false,
+  "uncertain": [
+    "salary: header shows 59,481 ILS per month, assumed to be a board estimate",
+    "seniority: three levels offered, the extraction prompt may answer lead_plus",
+    "work_mode: office full time with flexibility"
+  ],
+  "labels": {
+    "title": "Senior Principal/Principal/Senior Engineer (Cortex Cloud)",
+    "company": "Palo Alto Networks",
+    "seniority": "senior",
+    "work_mode": "onsite",
+    "location_restriction": null,
+    "required_skills": [
+      "Distributed Systems",
+      "Go",
+      "Python",
+      "GCP",
+      "AWS",
+      "Azure",
+      "Kubernetes",
+      "Docker",
+      "Helm",
+      "System Design",
+      "Data Ingestion",
+      "High Concurrency",
+      "Observability",
+      "Profiling",
+      "Debugging"
+    ],
+    "nice_to_have_skills": [
+      "BigQuery",
+      "MongoDB",
+      "MySQL",
+      "Redis",
+      "Dragonfly",
+      "Event-Driven Architecture",
+      "AI-Assisted Development"
+    ],
+    "education": null,
+    "min_years": 5,
+    "salary": null,
+    "salary_notes": null,
+    "red_flags": []
+  }
+}

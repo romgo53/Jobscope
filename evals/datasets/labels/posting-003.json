@@ -1,0 +1,39 @@
+{
+  "id": "posting-003",
+  "split": "dev",
+  "source_url": null,
+  "labeled_by": "claude",
+  "confirmed": false,
+  "uncertain": [
+    "title: body says Senior Backend Engineer",
+    "required_skills: no requirements section, taken from the stack list and duties"
+  ],
+  "labels": {
+    "title": "Senior Software Engineer",
+    "company": "Cyera",
+    "seniority": "senior",
+    "work_mode": "unspecified",
+    "location_restriction": null,
+    "required_skills": [
+      "TypeScript",
+      "Node.js",
+      "NestJS",
+      "Kubernetes",
+      "Kafka",
+      "TypeORM",
+      "Jest",
+      "Microservices",
+      "Cloud Services",
+      "Big Data Processing",
+      "Performance Optimization",
+      "Cost Optimization",
+      "Production Monitoring"
+    ],
+    "nice_to_have_skills": [],
+    "education": null,
+    "min_years": null,
+    "salary": null,
+    "salary_notes": null,
+    "red_flags": []
+  }
+}

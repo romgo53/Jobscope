@@ -1,0 +1,37 @@
+{
+  "id": "posting-004",
+  "split": "held_out",
+  "source_url": null,
+  "labeled_by": "claude",
+  "confirmed": false,
+  "uncertain": [
+    "required_skills: Go, Python and Node.js are alternatives",
+    "seniority and min_years: from the poster-added 5+ years"
+  ],
+  "labels": {
+    "title": "Founding Backend Engineer",
+    "company": null,
+    "seniority": "senior",
+    "work_mode": "unspecified",
+    "location_restriction": null,
+    "required_skills": [
+      "Cybersecurity",
+      "System Design",
+      "Distributed Systems",
+      "APIs",
+      "Go",
+      "Python",
+      "Node.js"
+    ],
+    "nice_to_have_skills": [
+      "AI",
+      "LLMs",
+      "AI Agents"
+    ],
+    "education": null,
+    "min_years": 5,
+    "salary": null,
+    "salary_notes": null,
+    "red_flags": []
+  }
+}
