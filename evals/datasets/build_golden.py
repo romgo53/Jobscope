@@ -1,6 +1,7 @@
-"""Assemble the label files into a golden set: python -m evals.datasets.build_golden"""
+"""Assemble the label files into a golden set: python -m evals.datasets.build_golden golden_v2"""
 
 import json
+import sys
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -11,6 +12,8 @@ def build(labels_dir: Path, out_path: Path) -> int:
     lines = []
     for path in sorted(labels_dir.glob("*.json")):
         label = json.loads(path.read_text(encoding="utf-8"))
+        if not label.get("confirmed", True):
+            raise ValueError(f"{path.name} is not confirmed yet")
         case = {
             "id": label["id"],
             "split": label["split"],
@@ -25,5 +28,5 @@ def build(labels_dir: Path, out_path: Path) -> int:
 
 
 if __name__ == "__main__":
-    out = HERE / "golden_v1.jsonl"
+    out = HERE / f"{sys.argv[1]}.jsonl"
     print(f"Wrote {build(HERE / 'labels', out)} cases to {out}")
