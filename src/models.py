@@ -26,4 +26,6 @@ class ModelResponse(BaseModel):
     model: str
     assistant_message: list[Any]
     cost_usd: float | None = None
-    parsed: Any = None  # the validated output_schema instance, if one was asked for
+    parsed: BaseModel | Any = (
+        None  # the validated output_schema instance, if one was asked for
+    )

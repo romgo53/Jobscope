@@ -1,6 +1,14 @@
+from enum import Enum
 from typing import Any, Literal
 
 from pydantic import BaseModel, Field
+
+
+class ScoreType(Enum):
+    BINARY = "binary"
+    NUMERIC = "numeric"
+    LIKERT = "likert"
+    CATEGORICAL = "categorical"
 
 
 class EvalCase(BaseModel):
@@ -14,7 +22,7 @@ class EvalCase(BaseModel):
 
 class EvalResult(BaseModel):
     case: EvalCase
-    output: str
+    output: dict | None
     scores: dict[str, float]
     passed: bool
     metadata: dict[str, Any] = Field(default_factory=dict)
