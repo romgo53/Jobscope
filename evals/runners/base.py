@@ -6,7 +6,12 @@ from collections.abc import Callable
 from evals.datasets.loader import Dataset
 from evals.models import EvalCase, EvalReport, EvalResult
 from evals.scorers.base import Scorer, ScoreResult
-from evals.scorers.deterministic import ExactMatch, SkillScorer
+from evals.scorers.deterministic import (
+    ExactMatch,
+    QuoteScorer,
+    RedFlagScorer,
+    SkillScorer,
+)
 from src.models import ModelResponse
 
 SystemFn = Callable[[str], ModelResponse]
@@ -17,6 +22,11 @@ SCORERS: dict[str, tuple[str, Scorer]] = {
     "work_mode": ("work_mode", ExactMatch()),
     "education": ("education", ExactMatch()),
     "min_years": ("min_years", ExactMatch()),
+    "company": ("company", ExactMatch()),
+    "salary": ("salary", ExactMatch()),
+    "red_flag_quotes": ("red_flags", QuoteScorer()),
+    "red_flag_precision": ("red_flags", RedFlagScorer("precision")),
+    "red_flag_recall": ("red_flags", RedFlagScorer("recall")),
     "required_precision": ("required_skills", SkillScorer("precision")),
     "required_recall": ("required_skills", SkillScorer("recall")),
     "nice_precision": ("nice_to_have_skills", SkillScorer("precision")),
@@ -24,7 +34,7 @@ SCORERS: dict[str, tuple[str, Scorer]] = {
 }
 
 # If one of these fails, the case fails whatever its average score is.
-MUST_PASS = frozenset({"seniority", "work_mode"})
+MUST_PASS = frozenset({"seniority", "work_mode", "required_recall"})
 
 
 class Runner:

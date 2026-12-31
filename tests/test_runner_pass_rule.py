@@ -13,6 +13,9 @@ EXPECTED = {
     "min_years": 6,
     "required_skills": ["Python", "Docker"],
     "nice_to_have_skills": ["Kafka"],
+    "company": "Acme",
+    "salary": None,
+    "red_flags": [],
 }
 
 
@@ -37,13 +40,18 @@ class PassRuleTest(unittest.TestCase):
         for field, value in {"seniority": "junior", "work_mode": "remote"}.items():
             with self.subTest(field=field):
                 result = run_with(**{field: value})
-                self.assertEqual(average(result), 0.875)
+                self.assertAlmostEqual(average(result), 12 / 13)
                 self.assertFalse(result.passed)
+
+    def test_missing_required_skill_fails_the_case(self):
+        result = run_with(required_skills=["Python"])
+        self.assertEqual(result.scores["required_recall"], 0.5)
+        self.assertFalse(result.passed)
 
     def test_both_wrong_fails_and_scores_are_still_reported(self):
         result = run_with(seniority="junior", work_mode="remote")
-        self.assertEqual(average(result), 0.75)
-        self.assertEqual(len(result.scores), 8)
+        self.assertAlmostEqual(average(result), 11 / 13)
+        self.assertEqual(len(result.scores), 13)
         self.assertFalse(result.passed)
 
     def test_wrong_averaged_field_alone_still_passes(self):
@@ -53,10 +61,12 @@ class PassRuleTest(unittest.TestCase):
         result = run_with(
             education="phd",
             min_years=1,
-            required_skills=["Java"],
             nice_to_have_skills=["Rust"],
+            company="Other",
+            salary={"min": 1, "max": 2, "currency": "ILS", "period": "year"},
+            red_flags=[{"category": "vague_role", "quote": "not there"}],
         )
-        self.assertEqual(average(result), 0.25)
+        self.assertAlmostEqual(average(result), 5 / 13)
         self.assertFalse(result.passed)
 
     def test_unknown_must_pass_name_is_rejected(self):

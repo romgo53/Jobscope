@@ -9,6 +9,10 @@ ALIASES = {
     "event-driven architecture": "Event-Driven Architecture",
     "event-driven architectures": "Event-Driven Architecture",
     "endpoint agent development": "Endpoint Agents",
+    "nodejs": "Node.js",
+    "node.js": "Node.js",
+    "storage systems": "Storage",
+    "clustered systems development": "Clustered Systems",
 }
 
 

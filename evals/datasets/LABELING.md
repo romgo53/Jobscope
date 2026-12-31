@@ -18,7 +18,11 @@ Label from the posting text only. When a case isn't covered, decide, then add a 
 - The office city and days in the office don't go here.
 
 ## Skills
-- Include named technologies and concrete technical competencies, from requirements or duties.
+- A skill is a named technology, tool, language or platform, or an established discipline
+  you could list on a CV (Distributed Systems, System Design, Debugging). Take them from
+  requirements or duties.
+- A duty or goal turned into a noun is not a skill ("optimize costs", "monitor production",
+  "process data").
 - Exclude years of experience, degrees, soft skills, mentoring, and generic phrases
   ("broad knowledge of modern tools", "code quality").
 - One skill per item, short name, official spelling (`TypeScript`, `NestJS`).

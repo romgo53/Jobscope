@@ -11,9 +11,6 @@
     "required_skills": [
       "Distributed Systems",
       "Event-Driven Architecture",
-      "Data Ingestion",
-      "Data Processing",
-      "Data Analytics",
       "System Design",
       "Debugging"
     ],
@@ -32,12 +29,20 @@
       "EDR",
       "XDR",
       "DLP",
-      "LLMs"
+      "LLMs",
+      "AI-Assisted Development"
     ],
     "education": null,
     "min_years": 5,
     "salary": null,
     "salary_notes": null,
-    "red_flags": []
-  }
+    "red_flags": [],
+    "summary_facts": [
+      "The role is a senior backend engineer at a cybersecurity startup",
+      "The work covers backend services, data pipelines and infrastructure",
+      "It requires 5+ years of backend experience",
+      "The job is office-based"
+    ]
+  },
+  "confirmed": true
 }

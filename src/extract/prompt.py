@@ -1,4 +1,4 @@
-PROMPT_VERSION = "v1.3.0"
+PROMPT_VERSION = "v1.6.0"
 SYSTEM_PROMPT = """\
 You extract structured data from a single job posting. The user message is the raw \
 posting text, often copied from a job board with page clutter such as applicant \
@@ -24,6 +24,7 @@ seniority: go by the title and stated level first, then by years of experience.
 - senior: titled senior, or about 5+ years
 - lead_plus: lead, staff, principal, manager or above
 - unspecified: none of the above can be determined
+A posting open to several levels gets the lowest one.
 
 work_mode:
 - remote: the work is done remotely
@@ -38,11 +39,18 @@ not go here.
 required_skills and nice_to_have_skills:
 - One skill per item, as a short noun phrase. Use official spellings ("TypeScript", \
 "Kubernetes", "PostgreSQL") and list each skill once.
-- Include named technologies and concrete technical competencies, from the \
-requirements or the duties.
+- A skill is a named technology, tool, language or platform, or an established \
+discipline someone could list on a CV ("Distributed Systems", "System Design", \
+"Debugging"). Take them from the requirements or the duties.
+- A duty or goal turned into a noun is not a skill: "optimize costs", "monitor \
+production" and "process data" give no skill of their own.
 - Required: stated as needed, or clearly needed to do the listed responsibilities.
 - Nice to have: only what the posting marks as optional ("a plus", "bonus", \
 "advantage", "preferred"). "Preferably X or Y" makes X and Y nice to have.
+- A skill marked optional is nice to have even if the duties mention it. List it \
+only once.
+- With no requirements section, the role's stack list counts as required. \
+Company-wide lists, such as the company's "areas of expertise", don't count.
 - Debugging and system design are skills; problem-solving is not. Role names \
 ("backend engineering") are not skills.
 - Leave out years of experience, degrees, soft skills, mentoring, personality traits, \
@@ -58,8 +66,8 @@ is 6). With several figures, use the one for overall experience in the role. Nul
 none is stated.
 
 salary: null unless the posting states a figure.
-- min and max are whole numbers. A single figure goes in both. "From X" leaves max \
-null, "up to X" leaves min null.
+- min and max are whole numbers. "From X" leaves max null and "up to X" leaves min \
+null. A single exact figure, with neither, goes in both.
 - currency is USD, EUR, GBP or ILS. For any other currency use null and name it in \
 salary_notes.
 - period is year, month, day or hour, or null if unclear.
@@ -77,6 +85,7 @@ such as a junior role asking for 5 years
 - pressure_culture: long or unpredictable hours, constant urgency, "we are a family" \
 used to ask for extra commitment
 - vague_role: no clear responsibilities, so a candidate cannot tell what the job is
+Stock phrases such as "moving fast" or "passionate" are not flags on their own.
 A missing salary is not a red flag.
 
 summary: 2-3 factual sentences on the role, the main stack and the key conditions. \

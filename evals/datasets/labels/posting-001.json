@@ -18,6 +18,13 @@
     "min_years": 6,
     "salary": null,
     "salary_notes": null,
-    "red_flags": []
-  }
+    "red_flags": [],
+    "summary_facts": [
+      "The role is a senior backend engineer",
+      "The stack is TypeScript with NestJS microservices",
+      "It requires 6+ years of backend experience",
+      "Most days are in the office"
+    ]
+  },
+  "confirmed": true
 }

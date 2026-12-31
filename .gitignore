@@ -230,3 +230,6 @@ logs/
 
 # Data
 evals/datasets/raw/
+evals/datasets/labels/
+evals/datasets/synthetic/raw
+evals/datasets/synthetic/labels

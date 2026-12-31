@@ -4,11 +4,21 @@ from pathlib import Path
 
 from src.extract.prompt import SYSTEM_PROMPT
 from src.extract.schema import Posting
-from src.extract.tools import NORMALIZE_SKILL_TOOL, TOOL_MAP
+from src.extract.tools import NORMALIZE_SKILL_TOOL, TOOL_MAP, normalize_skill
 from src.llm import CallModel
 from src.models import ModelResponse, ToolResult
 
 TURN_CAP = 3
+
+
+def drop_optional_from_required(posting: Posting) -> None:
+    """A skill the model put in both lists stays only in nice to have."""
+    optional = {s.lower() for s in normalize_skill(posting.nice_to_have_skills)}
+    posting.required_skills = [
+        skill
+        for skill in posting.required_skills
+        if not optional & {s.lower() for s in normalize_skill([skill])}
+    ]
 
 
 def analyze(llm: CallModel, text: str, tag: str, model: str) -> ModelResponse:
@@ -39,6 +49,7 @@ def analyze(llm: CallModel, text: str, tag: str, model: str) -> ModelResponse:
         turn += 1
     if out.tool_calls:
         raise RuntimeError(f"{tag}: still calling tools after {TURN_CAP} turns")
+    drop_optional_from_required(out.parsed)
     return out
 
 
